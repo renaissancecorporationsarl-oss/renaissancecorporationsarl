@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renaissance Corporation Sarl</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --light: #F7F9FC;
+            --dark: #2D3047;
+            --success: #4CAF50;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            overflow-x: hidden;
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 134, 171, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 134, 171, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #e67e00;
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 1s ease 0.4s both;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* À propos */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Formations */
+        .formations {
+            background: var(--light);
+        }
+
+        .formations-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            margin: 0 10px 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .formations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .formation-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .formation-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .formation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .formation-card:hover .formation-image img {
+            transform: scale(1.1);
+        }
+
+        .flag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 25px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .formation-content {
+            padding: 1.5rem;
+        }
+
+        .formation-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .formation-content .price {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .formation-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .formation-features li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .formation-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        /* Galerie */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-slider {
+            display: flex;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .gallery-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+        }
+
+        /* Témoignages */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-content:before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 15px;
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Modal de confirmation */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMkU4NkFCIiBkPSJNMjU2IDUwQzE0MS4xIDUwIDQ4IDE0My4xIDQ4IDI1OHM5My4xIDIwOCAyMDggMjA4IDIwOC05My4xIDIwOC0yMDhTMzcwLjkgNTAgMjU2IDUwem0tODIuMiAyNjguNWMtMTIuOC0xMi44LTEyLjgtMzMuNSAwLTQ2LjNsMTA1LjQtMTA1LjRjLTI1LjItMjUuMi0yNS4yLTY1LjkgMC05MS4xIDEyLjgtMTIuOCAzMy41LTEyLjggNDYuMyAwbDEwNS40IDEwNS40YzI1LjIgMjUuMiAyNS4yIDY1LjkgMCA5MS4xLTEyLjggMTIuOC0zMy41IDEyLjgtNDYuMyAwTDE3My44IDMxOC41eiIvPjwvc3ZnPg==" alt="Logo">
+                <h2>Renaissance Corporation Sarl</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Campus">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Étudiants">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Laboratoire">
+                <div class="slide-overlay"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1>Renaissance Corporation Sarl</h1>
+            <p>Formons les leaders de demain avec nos programmes linguistiques, des baccalauréats reconnus ainsi que des traductions variées</p>
+            <div class="hero-buttons">
+                <a href="#formations" class="btn btn-primary">Découvrir nos formations</a>
+                <a href="#contact" class="btn btn-secondary">S'inscrire maintenant</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="number" data-target="98">0</span>
+                    <span class="label">% de réussite</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-target="1500">0</span>
+                    <span class="label">Étudiants</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-target="50">0</span>
+                    <span class="label">Enseignants experts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-target="5">0</span>
+                    <span class="label">Années d'expérience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="apropos" class="about">
+        <div class="container">
+            <h2 class="section-title">Notre Établissement</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Une Tradition d'Excellence depuis 2020</h3>
+                    <p>Nous sommes 𝙍𝙀𝙉𝘼𝙄𝙎𝙎𝘼𝙉𝘾𝙀 𝘾𝙊𝙍𝙋𝙊𝙍𝘼𝙏𝙄𝙊𝙉, une société à responsabilité limitée (𝙎𝘼𝙍𝙇) spécialisée dans plusieurs domaines d'activité.
+
+                        Notre société offre des services de FORMATION LINGUISTIQUE, de TRADUCTION, ainsi que DIVERSES PRESTATIONS DE SERVICES INTELLECTUELS. Nous sommes également actifs dans L'IMPORT-EXPORT et le COMMERCE GÉNÉRAL.
+                        
+                        Chez 𝙍𝙀𝙉𝘼𝙄𝙎𝙎𝘼𝙉𝘾𝙀 𝘾𝙊𝙍𝙋𝙊𝙍𝘼𝙏𝙄𝙊𝙉 𝙎𝘼𝙍𝙇, nous nous engageons à fournir des services de haute qualité à nos clients, en mettant l'accent sur le professionnalisme, la fiabilité et la satisfaction du client.
+                        
+                        Nous sommes fiers de notre équipe expérimentée et passionnée, qui travaille en étroite collaboration avec nos clients pour comprendre leurs besoins et leur fournir des solutions personnalisées.
+                        
+                        Si vous avez besoin de services de nos Services, n'hésitez pas à nous contacter. 
+                        Nous serons ravis de discuter de vos besoins et de vous proposer des solutions adaptées."
+                        
+                        NIU: M022517610060C
+                        N°RCCM: CM-DLA-01-2025-B13-00314
+                        Douala Cameroun (CITÉ DES PALMIERS À LA MOSQUÉE )
+                        📞 657 56 33 60 / 683 42 28 16
+                        renaissancecorporationsarl@gmail.com</p>
+                    <p>Nous proposons des programmes linguistiques complets et préparons aux baccalauréats tchadien, camerounais et centrafricain avec un taux de réussite exceptionnel.</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>Diplômes reconnus</h4>
+                                <p>Baccalauréats internationaux et certifications linguistiques</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <h4>Enseignants experts</h4>
+                                <p>Corps professoral qualifié et expérimenté</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-globe-africa"></i>
+                            <div>
+                                <h4>Ouverture internationale</h4>
+                                <p>Programmes adaptés aux réalités africaines</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-laptop"></i>
+                            <div>
+                                <h4>Technologie éducative</h4>
+                                <p>Outils modernes pour un apprentissage optimal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">En savoir plus</a>
+                </div>
+                <div class="about-image">
+                    <img src="c:\Users\HP\Documents\RCSARL\TEPUD.jpg" alt="Notre établissement">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations -->
+    <section id="formations" class="formations">
+        <div class="container">
+            <h2 class="section-title">Nos Formations</h2>
+            <div class="formations-tabs">
+                <button class="tab-btn active" data-tab="langues">Cours de Langues</button>
+                <button class="tab-btn" data-tab="bac-tchadien">Bac Tchadien</button>
+                <button class="tab-btn" data-tab="bac-camerounais">Bac Camerounais</button>
+                <button class="tab-btn" data-tab="bac-centrafricain">Bac Centrafricain</button>
+            </div>
+
+            <div class="tab-content active" id="langues">
+                <div class="formations-grid">
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\anglais.jpg" alt="Anglais">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/gb.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Anglais International</h3>
+                            <div class="price">À partir de 270.000 FCFA/an</div>
+                            <p>Maîtrisez la langue internationale des affaires et de la communication avec notre programme complet.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Niveaux débutant à avancé</li>
+                                <li><i class="fas fa-check"></i> Préparation aux certifications TOEFL/IELTS</li>
+                                <li><i class="fas fa-check"></i> Conversation et business English</li>
+                                <li><i class="fas fa-check"></i> 15h de cours par semaine</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\russe.jpg" alt="Russe">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/ru.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Russe</h3>
+                            <div class="price">À partir de 270.000 FCFA/an</div>
+                            <p>Découvrez la langue de Tolstoï et Pouchkine avec nos enseignants natifs.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Alphabet cyrillique maîtrisé</li>
+                                <li><i class="fas fa-check"></i> Cours de culture russe</li>
+                                <li><i class="fas fa-check"></i> Préparation aux études en Russie</li>
+                                <li><i class="fas fa-check"></i> 12h de cours par semaine</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\allemand.jpg" alt="Allemand">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/de.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Allemand</h3>
+                            <div class="price">À partir de 270.000 FCFA/an</div>
+                            <p>Apprenez la langue de Goethe et ouvrez-vous les portes de l'Europe centrale.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Préparation aux tests Goethe-Zertifikat</li>
+                                <li><i class="fas fa-check"></i> Allemand des affaires</li>
+                                <li><i class="fas fa-check"></i> Échanges culturels avec l'Allemagne</li>
+                                <li><i class="fas fa-check"></i> 14h de cours par semaine</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\italien.jpg" alt="Italien">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/it.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Italien</h3>
+                            <div class="price">À partir de 270.000 FCFA/an</div>
+                            <p>Plongez dans la langue de la Renaissance et de la dolce vita.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Italien conversationnel</li>
+                                <li><i class="fas fa-check"></i> Cours de cuisine et culture italienne</li>
+                                <li><i class="fas fa-check"></i> Préparation CILS</li>
+                                <li><i class="fas fa-check"></i> 10h de cours par semaine</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bac-tchadien">
+                <div class="formations-grid">
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\tchadien.jpg" alt="Bac Tchadien">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/td.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Tchadien - Série A</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Préparation complète au baccalauréat tchadien série Littéraire.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Philosophie et littérature</li>
+                                <li><i class="fas fa-check"></i> Langues vivantes</li>
+                                <li><i class="fas fa-check"></i> Histoire-Géographie</li>
+                                <li><i class="fas fa-check"></i> Programme officiel tchadien</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="c:\Users\HP\Documents\RCSARL\tchadien.jpg" alt="Bac Tchadien Scientifique">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/td.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Tchadien - Série C/D</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Préparation au baccalauréat scientifique avec laboratoires modernes.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Mathématiques et physique</li>
+                                <li><i class="fas fa-check"></i> Sciences de la vie et de la terre</li>
+                                <li><i class="fas fa-check"></i> Informatique et technologie</li>
+                                <li><i class="fas fa-check"></i> Préparation aux études supérieures</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bac-camerounais">
+                <div class="formations-grid">
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bac Camerounais">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/cm.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Camerounais - Série A</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Formation complète pour le baccalauréat camerounais littéraire.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Littérature et philosophie</li>
+                                <li><i class="fas fa-check"></i> Langues et civilisations</li>
+                                <li><i class="fas fa-check"></i> Histoire et géographie</li>
+                                <li><i class="fas fa-check"></i> Enseignants certifiés</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bac Camerounais Scientifique">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/cm.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Camerounais - Série C/D</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Préparation scientifique rigoureuse suivant le programme camerounais.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Mathématiques approfondies</li>
+                                <li><i class="fas fa-check"></i> Physique-Chimie</li>
+                                <li><i class="fas fa-check"></i> Sciences de la vie</li>
+                                <li><i class="fas fa-check"></i> TP et travaux pratiques</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bac-centrafricain">
+                <div class="formations-grid">
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bac Centrafricain">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/cf.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Centrafricain - Série A</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Préparation au baccalauréat centrafricain option littéraire.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Littérature africaine et française</li>
+                                <li><i class="fas fa-check"></i> Philosophie et sciences humaines</li>
+                                <li><i class="fas fa-check"></i> Langues vivantes</li>
+                                <li><i class="fas fa-check"></i> Culture générale</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="formation-card">
+                        <div class="formation-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bac Centrafricain Scientifique">
+                            <div class="flag" style="background: url('https://flagcdn.com/w40/cf.png') center/cover;"></div>
+                        </div>
+                        <div class="formation-content">
+                            <h3>Baccalauréat Centrafricain - Série C/D</h3>
+                            <div class="price">180.000 FCFA/an</div>
+                            <p>Formation scientifique pour le baccalauréat centrafricain.</p>
+                            <ul class="formation-features">
+                                <li><i class="fas fa-check"></i> Mathématiques et sciences physiques</li>
+                                <li><i class="fas fa-check"></i> Sciences de la nature</li>
+                                <li><i class="fas fa-check"></i> Technologie et informatique</li>
+                                <li><i class="fas fa-check"></i> Orientation post-bac</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%;">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="galerie" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galerie Multimedia</h2>
+            <div class="gallery-container">
+                <div class="gallery-slider">
+                    <div class="gallery-slide">
+                        <img src="c:\Users\HP\Documents\RCSARL\campus.jpg" alt="Campus">
+                        <div class="slide-caption">
+                            <h3>Notre Campus Moderne</h3>
+                            <p>Infrastructures modernes pour un apprentissage optimal</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="c:\Users\HP\Documents\RCSARL\labo.jpg" alt="Laboratoire">
+                        <div class="slide-caption">
+                            <h3>Laboratoires Équipés</h3>
+                            <p>Matériel scientifique de pointe pour nos élèves</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="c:\Users\HP\Documents\RCSARL\bibliotheque.jpg" alt="Bibliothèque">
+                        <div class="slide-caption">
+                            <h3>Bibliothèque Fournie</h3>
+                            <p>Plus de 10,000 ouvrages à disposition des étudiants</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="c:\Users\HP\Documents\RCSARL\sport.jpg" alt="Sport">
+                        <div class="slide-caption">
+                            <h3>Activités Sportives</h3>
+                            <p>Installations sportives pour l'épanouissement des étudiants</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-controls">
+                    <div class="gallery-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                        <span class="dot" data-slide="3"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Témoignages</h2>
+            <div class="testimonials-container">
+                <div class="testimonials-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <div class="testimonial-text">
+                                "Grâce à l'Institut International, j'ai pu perfectionner mon anglais et obtenir une bourse pour étudier au Canada. Les enseignants sont compétents et bienveillants."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-image">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Fatim">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Fatim B.</h4>
+                                    <p>Ancienne étudiante en anglais</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <div class="testimonial-text">
+                                "J'ai préparé mon baccalauréat tchadien ici et j'ai obtenu une mention Très Bien. La qualité de l'enseignement et le suivi personnalisé ont fait toute la différence."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-image">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Mahamat">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Mahamat K.</h4>
+                                    <p>Bac Tchadien 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <div class="testimonial-text">
+                                "Les cours d'allemand m'ont permis de décrocher un emploi dans une entreprise internationale. Je recommande vivement cette école pour la qualité de ses formations linguistiques."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-image">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Aïcha">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Aïcha D.</h4>
+                                    <p>Étudiante en allemand</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <div class="testimonial-text">
+                                "Le Centre Linguistique la Renaissance m'a offert une formation complète en russe qui m'a ouvert les portes d'une université en Russie. Merci pour cet accompagnement exceptionnel!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-image">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Jean">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Jean M.</h4>
+                                    <p>Étudiant en russe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-controls">
+                    <button class="btn btn-primary prev-testimonial"><i class="fas fa-chevron-left"></i> Précédent</button>
+                    <button class="btn btn-primary next-testimonial">Suivant <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Cité Des Palmiers Mosquée, Douala, Cameroun</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+237 657 563 360/ 683 422 816</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>renaissancecorporationsarl@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horaires pour le Baccalauréats</h4>
+                            <p>Lun-Ven:  7h00-12h00,  12h-17h,  18h-21h<br>Sam:  8h00-13h00</p>
+                            <br><h4>Horaires pour les cours de langue</h4>
+                            <p>Lun-Ven:  8h00-12h00,  12h-14h,  14h-18h<br>Sam:  8h00-13h00</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Formulaire d'inscription</h3>
+                    <p>Remplissez ce formulaire et nous vous recontacterons dans les plus brefs délais.</p>
+                    <form id="inscriptionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telephone">Téléphone *</label>
+                                <input type="tel" id="telephone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="formation">Formation souhaitée *</label>
+                            <select id="formation" class="form-control" required>
+                                <option value="">Sélectionnez une formation</option>
+                                <optgroup label="Cours de Langues">
+                                    <option value="anglais">Anglais International</option>
+                                    <option value="russe">Russe</option>
+                                    <option value="allemand">Allemand</option>
+                                    <option value="italien">Italien</option>
+                                </optgroup>
+                                <optgroup label="Baccalauréat Tchadien">
+                                    <option value="bac-tchadien-a">Bac Tchadien - Série A</option>
+                                    <option value="bac-tchadien-c">Bac Tchadien - Série C</option>
+                                </optgroup>
+                                <optgroup label="Baccalauréat Camerounais">
+                                    <option value="bac-camerounais-a">Bac Camerounais - Série A</option>
+                                    <option value="bac-camerounais-c">Bac Camerounais - Série C</option>
+                                </optgroup>
+                                <optgroup label="Baccalauréat Centrafricain">
+                                    <option value="bac-centrafricain-a">Bac Centrafricain - Série A</option>
+                                    <option value="bac-centrafricain-c">Bac Centrafricain - Série C</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="Précisez votre niveau, vos disponibilités..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Renaissance Corporation Sarl</h3>
+                    <p>L'excellence académique au service l'éducation de la jeunesse depuis 2020. Nous proposons des formations linguistiques et préparons aux baccalauréats tchadien, camerounais et centrafricain.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#formations">Formations</a></li>
+                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Formations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#formations">Anglais International</a></li>
+                        <li><a href="#formations">Russe</a></li>
+                        <li><a href="#formations">Allemand</a></li>
+                        <li><a href="#formations">Italien</a></li>
+                        <li><a href="#formations">Baccalauréats</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos actualités et offres spéciales.</p>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Votre email">
+                        <button class="btn btn-primary" style="margin-top: 10px; width: 100%;">S'abonner</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2020 Renaissance Corporation Sarl. Tous droits réservés. | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Demande envoyée avec succès!</h3>
+            <p>Votre formulaire d'inscription a été envoyé. Nous vous contacterons dans les plus brefs délais.</p>
+            <p>Un message WhatsApp a bien été envoyé au numéro <strong>657563360</strong>.</p>
+            <button class="btn btn-primary" id="closeModal">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.nav-menu a').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Changement de la navbar au scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Slider Hero
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Changement automatique toutes les 5 secondes
+        setInterval(nextSlide, 5000);
+
+        // Animation des statistiques
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (obj.innerHTML.includes('%') ? '%' : '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Observer pour déclencher l'animation des statistiques
+        const statsSection = document.querySelector('.hero-stats');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const stats = document.querySelectorAll('.number');
+                    stats.forEach(stat => {
+                        const target = parseInt(stat.getAttribute('data-target'));
+                        animateValue(stat, 0, target, 2000);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        statsObserver.observe(statsSection);
+
+        // Système d'onglets pour les formations
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Retirer la classe active de tous les boutons et contenus
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Ajouter la classe active au bouton cliqué
+                btn.classList.add('active');
+                
+                // Afficher le contenu correspondant
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Slider Galerie
+        let currentGallerySlide = 0;
+        const gallerySlides = document.querySelectorAll('.gallery-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showGallerySlide(n) {
+            gallerySlides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentGallerySlide = (n + gallerySlides.length) % gallerySlides.length;
+            gallerySlides[currentGallerySlide].classList.add('active');
+            dots[currentGallerySlide].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showGallerySlide(index);
+            });
+        });
+
+        // Changement automatique galerie
+        setInterval(() => {
+            showGallerySlide(currentGallerySlide + 1);
+        }, 6000);
+
+        // Slider Témoignages
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        const testimonialsSlider = document.querySelector('.testimonials-slider');
+        const prevBtn = document.querySelector('.prev-testimonial');
+        const nextBtn = document.querySelector('.next-testimonial');
+
+        function showTestimonial(n) {
+            currentTestimonial = (n + testimonials.length) % testimonials.length;
+            testimonialsSlider.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            showTestimonial(currentTestimonial - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            showTestimonial(currentTestimonial + 1);
+        });
+
+        // Changement automatique témoignages
+        setInterval(() => {
+            showTestimonial(currentTestimonial + 1);
+        }, 8000);
+
+        // Formulaire d'inscription avec envoi WhatsApp
+        const inscriptionForm = document.getElementById('inscriptionForm');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const closeModal = document.getElementById('closeModal');
+
+        inscriptionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupération des données du formulaire
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const telephone = document.getElementById('telephone').value;
+            const formation = document.getElementById('formation').value;
+            const message = document.getElementById('message').value;
+            
+            // Création du message WhatsApp
+            const whatsappMessage = `Nouvelle inscription:%0A%0APrénom: ${prenom}%0ANom: ${nom}%0ATéléphone: ${telephone}%0AFormation: ${formation}%0AMessage: ${message}`;
+            
+            // Envoi vers WhatsApp
+            const whatsappUrl = `https://wa.me/657563360?text=${whatsappMessage}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Affichage du modal de confirmation
+            confirmationModal.style.display = 'flex';
+            
+            // Réinitialisation du formulaire
+            inscriptionForm.reset();
+        });
+
+        closeModal.addEventListener('click', () => {
+            confirmationModal.style.display = 'none';
+        });
+
+        // Fermer le modal en cliquant à l'extérieur
+        window.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) {
+                confirmationModal.style.display = 'none';
+            }
+        });
+
+        // Animation au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les éléments à animer
+        document.querySelectorAll('.formation-card, .feature-item, .testimonial-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        console.log('Site Renaissance Corporation Sarl chargé avec succès!');
+    </script>
+</body>
+</html>
